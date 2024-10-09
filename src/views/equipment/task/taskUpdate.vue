@@ -44,7 +44,7 @@
       </div>
     </div>
   </div>
-</template>
+</template>   
 
 <script>
 import L from 'leaflet'
