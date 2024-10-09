@@ -1,0 +1,75 @@
+export const weatherData = [{
+  value: 'airTemperature',
+  name: '空气温度',
+  data: []
+}, {
+  value: 'airHumidity',
+  name: '空气湿度',
+  data: []
+}, {
+  value: 'soilTemperature',
+  name: '土壤温度',
+  data: []
+}, {
+  value: 'soilMoisture',
+  name: '土壤水分',
+  data: []
+}, {
+  value: 'soilConductivity',
+  name: '土壤电导',
+  data: []
+}, {
+  value: 'evaporation',
+  name: '蒸发量',
+  data: []
+}, {
+  value: 'lightIntensity',
+  name: '光照强度',
+  data: []
+}, {
+  value: 'totalSolarRadiation',
+  name: '光总辐射',
+  data: []
+}, {
+  value: 'photosyntheticallyActiveRadiation',
+  name: '有效辐射',
+  data: []
+}, {
+  value: 'UVIntensity',
+  name: '紫外强度',
+  data: []
+}, {
+  value: 'carbonDioxide',
+  name: '二氧化碳',
+  data: []
+}, {
+  value: 'atmosphericPressure',
+  name: '大气压力',
+  data: []
+}, {
+  value: 'todayRainfall',
+  name: '今日雨量',
+  data: []
+}, {
+  value: 'yesterdayRainfall',
+  name: '昨日雨量',
+  data: []
+}, {
+  value: 'instantRainfall',
+  name: '瞬时雨量',
+  data: []
+}, {
+  value: 'cumulativeRainfall',
+  name: '累计雨量',
+  data: []
+}, {
+  value: 'windPower',
+  name: '风力',
+  data: []
+}, {
+  value: 'windSpeed',
+  name: '风速',
+  data: []
+}]
+export const deviceInfo = [{ value: '40185590', name: '仙村气象站' }, { value: '40170200', name: '三镇气象站' }]
+export const orchardInfo = [{ value: '40185590', name: '仙村果园' }, { value: '40170200', name: '三镇果园' }]
