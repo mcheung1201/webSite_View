@@ -1,18 +1,19 @@
 <template>
   <div class="container">
-    <el-row>
-      <el-col :span="12">
-        <upper-left ref="upperleft"></upper-left>
+    <el-row class="row">
+      <el-col :span="12" >
+        <!-- <upper-left ref="upperleft"></upper-left> -->
+        <grid class="row" ref="grid"></grid >
       </el-col>
-      <el-col :span="12">
-        <upper-right ref="upperright" :videoSrc="this.videoSrc"></upper-right>
+      <el-col :span="12" >
+        <upper-right ref="upperright" :videoSrc="this.videoSrc" class="box"></upper-right>
       </el-col>
     </el-row>
-    <el-row>
-      <el-col :span="12">
+    <el-row class="row">
+      <el-col :span="12" class="box">
         <lower-left ref="lowerleft"></lower-left>
       </el-col>
-      <el-col :span="12">
+      <el-col :span="12" class="box">
         <lower-right ref="lowerright"></lower-right>
       </el-col>
     </el-row>
@@ -26,19 +27,29 @@ import UpperLeft from './component/upperLeft'
 import UpperRight from './component/upperRight'
 import LowerRight from './component/lowerRight'
 import WebSocketManager from '@/utils/WebSocketManager'
+import Grid from './component/grid.vue'
 
-//以 ws 或 wss 开头的网址是 WebSocket 协议的连接服务器的 URL
 const webSocketManager = new WebSocketManager('ws://120.77.28.253:8869/websocket')
-
+// const webSocketManager = new WebSocketManager('ws://localhost:8869/websocket')
 export default {
   name: 'machineTaskDisplay',
-  components: { LowerRight, UpperRight, UpperLeft, LowerLeft },
+  components: { LowerRight, UpperRight, UpperLeft, LowerLeft,Grid },
+  props:['RouteFile'],
+  
   data() {
     return {
       selectedMachineId: null,
       videoSrc: '',
       trajectory: [],
       dashboardInfo: {}
+    }
+  },
+  watch: {
+    routeFile(newRouteFile) {
+      if (newRouteFile) {
+       // this.showRoute(newRouteFile);  // 当 routeFile 发生变化时，调用 showRoute 方法
+       console.log("Display获取到了新的路径",newRouteFile)
+      }
     }
   },
   mounted() {
@@ -78,12 +89,13 @@ export default {
           console.log(newLocation)
           // 将新的经纬度对象添加到trajectory数组的末尾
           this.trajectory.push(newLocation)
-          console.log(this.trajectory)
+          // console.log(this.trajectory)
 
           // 更新lowerleft和upperleft组件的轨迹数据
-          this.$refs.lowerleft.setMachineRoute(this.trajectory)
-          this.$refs.upperleft.setMachineRoute(this.trajectory)
+            this.$refs.lowerleft.setMachineRoute(this.trajectory)  //演示完开启
+          // this.$refs.upperleft.setMachineRoute(this.trajectory)
           this.$refs.lowerright.dashboardInfo(this.dashboardInfo)
+           this.$refs.grid.addRealTimeData(newLocation)     //演示完开启
         }
       })
     }
@@ -101,6 +113,20 @@ export default {
 .container {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh; /* 让容器占满视窗高度 */
+}
+
+.row {
+  width: 100%; /* 每行占满容器宽度 */
+}
+
+.box {
+  height: 50vh; /* 每个组件占容器高度的 50% */
+  border: 1px solid #ddd; /* 可以添加边框方便查看布局 */
+  display: flex;
   justify-content: center;
   align-items: center;
 }

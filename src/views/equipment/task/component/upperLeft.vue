@@ -36,7 +36,7 @@ export default {
       // 初始化地图
       this.map = L.map(this.$refs.map, {
         zoomControl: false // 不显示默认的放大缩小控件
-      }).setView([23.2131753549, 113.7073998251], 22)
+      }).setView([27.1391865887, 114.8616314627], 22)
       let baseMaps = {
         'tianditu': L.tileLayer('http://t0.tianditu.gov.cn/img_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=d356d410767ba6904272f2d9a44d7bc2', {
           maxZoom: 18,
@@ -71,7 +71,13 @@ export default {
           layers: '0',
           format: 'image/png',
           transparent: true
-        })
+        }) ,
+        'jinggangshan': L.tileLayer.wms('http://120.77.28.253:8091/iserver/services/map-mbtiles-jinggangshan1/wms130/jinggangshan1_hd_transparent_mosaic_group1', {
+          maxZoom: 23,
+          layers: '0',
+          format: 'image/png',
+          transparent: true
+        }),
       }
       baseMaps['tianditu'].addTo(this.map)
       baseMaps['sanzhen'].addTo(this.map)
@@ -79,6 +85,7 @@ export default {
       baseMaps['guidao'].addTo(this.map)
       baseMaps['ag'].addTo(this.map)
       baseMaps['yuanyi'].addTo(this.map)
+      baseMaps['jinggangshan'].addTo(this.map)
       // 地图选择控件
       // L.control.layers(baseMaps).addTo(this.map)
 

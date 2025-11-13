@@ -79,18 +79,18 @@ export default {
         taskOrchardId: [
           { required: true, message: '请选择果园', trigger: 'change' }
         ],
-        taskPlotId: [
-          { required: true, message: '请选择地块', trigger: 'change' }
-        ],
+        // taskPlotId: [
+        //   { required: true, message: '请选择地块', trigger: 'change' }
+        // ],
         taskType: [
           { required: true, message: '请选择作业类型', trigger: 'change' }
         ],
         taskMachineId: [
           { required: true, message: '请选择机器', trigger: 'change' }
         ],
-        taskRouteId: [
-          { required: true, message: '请选择路线', trigger: 'change' }
-        ]
+        // taskRouteId: [
+        //   { required: true, message: '请选择路线', trigger: 'change' }
+        // ]
       },
       orchard: [],
       allPlot: [],
@@ -186,7 +186,8 @@ export default {
           }
           // 创建新的轨迹
           this.polyline = L.polyline(JSON.parse(this.route[i].routeFile), {
-            color: '#FFFFFF90',
+            // color: '#FFFFFF90',
+            color: '#FF9999',
             weight: 3
           }).addTo(this.map)
           // 更新地图中心点
@@ -243,6 +244,24 @@ export default {
           format: 'image/png',
           transparent: true
         }),
+        'bailiyuan': L.tileLayer.wms('http://120.77.28.253:8091/iserver/services/map-mbtiles-bailiyuan/wms130/bailiyuan_transparent_mosaic_group1', {
+          maxZoom: 23,
+          layers: '0',
+          format: 'image/png',
+          transparent: true
+        }),
+        'maoming': L.tileLayer.wms('http://120.77.28.253:8091/iserver/services/map-mbtiles-maoming2/wms130/13_transparent_mosaic_group1', {
+          maxZoom: 23,
+          layers: '0',
+          format: 'image/png',
+          transparent: true
+        }),
+        'miyouyuan': L.tileLayer.wms('http://120.77.28.253:8091/iserver/services/map-mbtiles-jiangximiyouyuan/wms130/%E5%BA%B71', {
+          maxZoom: 23,
+          layers: '0',
+          format: 'image/png',
+          transparent: true
+        }),
       }
       baseMaps['tianditu'].addTo(this.map)
       baseMaps['sanzhen'].addTo(this.map)
@@ -250,6 +269,9 @@ export default {
       baseMaps['yuanyi'].addTo(this.map)
       baseMaps['meihuayuan'].addTo(this.map)
       baseMaps['ag'].addTo(this.map)
+      baseMaps['bailiyuan'].addTo(this.map)
+      baseMaps['maoming'].addTo(this.map)
+      baseMaps['miyouyuan'].addTo(this.map)
       L.control.layers(baseMaps).addTo(this.map)
 
       // 定义颜色数组
@@ -274,7 +296,11 @@ export default {
 
         // 定义一个空的Polyline对象
         this.polyline = L.polyline([], { color: '#FFFFFF80' }).addTo(this.map)
+
+
       }
+
+      
     },
     getInfo() {
       plotApi.getAllPlotInfo().then(res => {

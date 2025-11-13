@@ -30,7 +30,23 @@ export default {
     //   }
 
     // }, { immediate: true })
-    this.initVideo('webrtc://183.60.220.66:1240/yuanyi_xueyuan/test');
+    this.$bus.$on('videoName',(videoName)=>{
+      // console.log("接受到的videoName为",videoName)
+      // if(videoName =="gecao"){
+      //   videoName = "gacao"
+      //   // this.initVideo(`webrtc://183.60.220.70:1240/yuanyi_xueyuan/${videoName}`)
+      //   let str = "webrtc://183.60.220.70:1240/yuanyi_xueyuan/" + videoName
+      //   console.log("播放路径为",str)
+      //   this.initVideo(str)
+      //   console.log("接受到的videoName为",videoName)
+      // }
+      // else{this.initVideo(`webrtc://183.60.220.70:1240/yuanyi_xueyuan/${videoName}`)}
+      this.initVideo('webrtc://183.60.220.66:1240/yuanyi_xueyuan/gecao');
+      
+      
+    })
+    // this.initVideo('webrtc://183.60.220.66:1240/yuanyi_xueyuan/test');
+                    //webrtc://183.60.220.66:1240/yuanyi_xueyuan/test
   },
   methods: {
     /**

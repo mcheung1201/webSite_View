@@ -19,6 +19,10 @@ import VueAMap from 'vue-amap'
 import '@/icons' // icon
 import '@/permission' // permission control
 
+import VueCesium from "vue-cesium";
+
+
+
 /**
  * This project originally used easy-mock to simulate data,
  * but its official service is very unstable,
@@ -33,7 +37,7 @@ import '@/permission' // permission control
 Vue.use(ElementUI)
 Vue.use(VueAMap)
 Vue.use(dataV)
-
+Vue.use(VueCesium);
 // 初始化vue-amap
 VueAMap.initAMapApiLoader({
   // 高德的key

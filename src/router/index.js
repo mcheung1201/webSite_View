@@ -183,6 +183,12 @@ export const constantRouterMap = [
         name: 'OtherData',
         component: () => import('@/views/data-center/other-data'),
         meta: { title: '其它数据', icon: 'other-data' }
+      },
+      {
+        path: 'threeDimension-Map',
+        name: 'threeDimension-Map',
+        component: () => import('@/views/data-center/geographical-map'),
+        meta: { title: '3D地图', icon: 'other-data' }
       }
     ]
   },
@@ -213,7 +219,43 @@ export const constantRouterMap = [
         name: 'yuanyi_monitor',
         component: () => import('@/views/monitor/yuanyi'),
         meta: { title: '荔枝芒果园监控', icon: 'monitor' }
-      }
+      },
+      
+    ]
+  }, 
+   {
+    path: '/intelligenceSys',
+    component: Layout,
+    redirect:  '/intelligenceSys/Litchi_monitor',
+    name: '全过程管控系统',
+    meta: { title: '全过程管控系统', icon: 'chart' },
+    children: [
+      {
+        path: 'Litchi_monitor',
+        name: 'Litchi_monitor',
+        component: () => import('@/views/intelligenceSys/index.vue'),
+        meta: { title: '荔枝管控系统', icon: 'monitor' }
+      },
+      {
+        path: '/pest_detection',
+        name: 'pest_detection',
+        component: () => import('@/views/intelligenceSys/pestDisease/index.vue'),
+        meta: { title: '病虫害检测', icon: 'monitor' }
+      },
+      {
+        path: 'LoginPage',
+        name: 'LoginPage',
+        component: () => import('@/views/intelligenceSys/LoginMapTest/LoginMap.vue'),
+        meta: { title: '登录界面', icon: 'monitor' }
+      },
+      {
+        path: 'SysDashBoard',
+        name: 'SysDashBoard',
+       
+        component: () => import('@/views/intelligenceSys/Dashboard/index.vue'),
+        meta: { title: '荔枝系统主界面', icon: 'monitor' }
+      },
+      
     ]
   },
 

@@ -24,6 +24,12 @@ export default {
       data: taskQuery
     })
   },
+  pageLitchiList(current, limit){
+    return request({
+      url: baseURL + `/Litchi/pageLitchi/${current}/${limit}`,
+      method: 'get'
+    })
+  },
   // 条件查询任务的数量
   pageTaskConditionCount(taskQuery) {
     return request({
@@ -59,6 +65,13 @@ export default {
       data: taskInfo
     })
   },
+  deliverCustomCoordinate(taskInfo) {
+    return request({
+      url: baseURL + `/mqtt/deliverCustomCoordinate`,
+      method: 'post',
+      data: taskInfo
+    })
+  },
   getTaskUpdate(taskId) {
     return request({
       url: baseURL + `/machine/task/getTaskUpdate/${taskId}`,
@@ -78,4 +91,5 @@ export default {
       method: 'delete'
     })
   }
+  
 }

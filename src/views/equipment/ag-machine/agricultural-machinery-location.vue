@@ -30,8 +30,8 @@ import 'leaflet.markercluster/dist/leaflet.markercluster.js'
 import machineApi from '@/api/machine/machine'
 //import locationApi from '@/api/machine/location'
 import WebSocketManager from '@/utils/WebSocketManager'
-
 const webSocketManager = new WebSocketManager('ws://120.77.28.253:8869/websocket')
+// const webSocketManager = new WebSocketManager('ws://localhost:8869/websocket')
 
 export default {
   name: 'MachineryLocation',

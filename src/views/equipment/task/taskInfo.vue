@@ -117,7 +117,7 @@
     <el-dialog :visible.sync="dialogMachineVisible" width="90vw" top="2vh" @opened="openTaskDisplay"
                @close="closeTaskDisplay">
       <template v-if="dialogMachineVisible">
-        <machine-task-display ref="taskdisplay"></machine-task-display>
+        <machine-task-display ref="taskdisplay" ></machine-task-display>
       </template>
     </el-dialog>
   </div>
@@ -146,6 +146,8 @@ export default {
       total: 0, // 总记录数
       taskQuery: {},
       dialogLoading: false,
+      RowInfo:'',
+
       toUpdate: {
         taskForm: {
           taskId: null,
@@ -259,6 +261,8 @@ export default {
     },
     deliverTask(data) {
       // this.taskInfo = data
+      this.RowInfo = data
+      // console.log('RowInfo的值是',this.RowInfo)
       this.$confirm(`确定下发 ${data.taskName} 任务, 是否继续?`, '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -266,11 +270,15 @@ export default {
       }).then(() => {
         // 点击确定后 显示加载
         this.dialogLoading = true
-        setTimeout(() => {
-          // 2 秒加载完成后的逻辑
-          this.dialogLoading = false
-          this.dialogMachineVisible = true
-        }, 2000)
+        this.dialogLoading = false
+        this.dialogMachineVisible = true
+        
+        
+        // setTimeout(() => {
+        //   // 2 秒加载完成后的逻辑
+        //   this.dialogLoading = false
+        //   this.dialogMachineVisible = true
+        // }, 2000)
         // 任务下发逻辑
         // 注册接收机器信息的回调函数
         task.getRouteFileByTaskId(data.taskId).then(res => {
@@ -284,12 +292,20 @@ export default {
             taskType: data.taskType,
             routeFile: res.data.routeFile
           }
-        //  this.$bus.$emit('getTaskInfo',taskInfo)
-          //this.$bus.$emit('getTaskTypeList',this.taskTypeList)
+    //      this.RouteFile = taskInfo.routeFile                                                                                                                 
+           
           task.deliverTask(taskInfo).then(res => {
             console.log('下发成功')
+            let temp = taskInfo.routeFile
+            this.$bus.$emit('routefiledeliver', temp)
+            this.$bus.$emit('RowInfo', this.RowInfo)
+            this.$bus.$emit('videoName', taskInfo.topic)
           })
-        })
+        }).catch(error => {
+        console.error('下发任务失败:', error);
+        this.$message.error('下发任务失败');
+        
+      });
       }).catch(() => {
         this.$message({
           type: 'info',

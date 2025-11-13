@@ -1,0 +1,46 @@
+/* fancy-theme.css */
+.fancy-card {
+    border: 2px solid #00f0ff;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #0f2c47, #0a1a2e);
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff inset;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .fancy-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, #00f0ff88, transparent);
+    animation: flowing 4s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  @keyframes flowing {
+    0% {
+      transform: translateX(0) translateY(0);
+    }
+    100% {
+      transform: translateX(50%) translateY(50%);
+    }
+  }
+  
+  .fancy-text {
+    color: #00f0ff;
+    text-shadow: 0 0 4px #00f0ff, 0 0 8px #00f0ff;
+    font-weight: bold;
+  }
+  
+  .fancy-title {
+    font-size: 28px;
+    color: #ffffff;
+    text-shadow: 0 0 6px #00f0ff, 0 0 12px #0ff;
+    text-align: center;
+    font-weight: bold;
+  }
+  
